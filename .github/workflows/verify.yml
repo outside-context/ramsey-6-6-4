@@ -1,0 +1,40 @@
+name: Verify Lean 4 proof and independent checker
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and Lean toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          build: false
+
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+
+      - name: Build Challenge and Solution
+        run: |
+          lake build Challenge
+          lake build Solution
+
+      - name: Strict warning-free Solution check and kernel replay
+        run: |
+          lake env lean -DwarningAsError=true Solution.lean
+          lake env leanchecker Solution
+
+      - name: Verify axioms and Challenge/Solution type match
+        run: |
+          lake env lean --stdin << "LEAN"
+          import Solution
+          #print axioms Ramsey664.ramsey_6_6_4_ge_633
+          LEAN
+
+      - name: Run independent Python verifier (-O)
+        run: python3 -O verify_independent.py

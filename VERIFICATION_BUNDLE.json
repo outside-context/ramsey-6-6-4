@@ -1,0 +1,48 @@
+{"verdict": "PASS",
+ "soft_warnings":
+ ["Nanoda reports zero typechecker errors under the stated hard-error axiom policy, but also one pretty-printer error ('Unable to print axioms'). The check passed; its output was not literally diagnostic-free. The separate Challenge build also emitted the expected template sorry warning.",
+  "The source digest strings in the transcript agree with the supplied headers. This was a text audit, not an independent bytewise rehash or execution of the replay.",
+  "Python checks the accessor bodies by substring, not by parsing Lean declarations. The displayed definitions match its decoding; the substring test alone would not authenticate a modified source file."],
+ "schema_version": "math_factory_bundle/v1",
+ "run_id": "ramsey_6_6_4_ge_633",
+ "problem_id": "ramsey_6_6_4_lower_bound_633",
+ "lean_toolchain": "leanprover/lean4:v4.34.1",
+ "hard_failures": [],
+ "gates":
+ {"gate5_clean_replay":
+  {"status": "PASS",
+   "soft_warnings": [],
+   "hard_failures": [],
+   "gate": "gate5_clean_replay",
+   "detail": "leanchecker OK + lean4export+nanoda_bin OK"},
+  "gate4_blind_referee":
+  {"status": "PASS",
+   "soft_warnings":
+   ["Nanoda reports zero typechecker errors under the stated hard-error axiom policy, but also one pretty-printer error ('Unable to print axioms'). The check passed; its output was not literally diagnostic-free. The separate Challenge build also emitted the expected template sorry warning.",
+    "The source digest strings in the transcript agree with the supplied headers. This was a text audit, not an independent bytewise rehash or execution of the replay.",
+    "Python checks the accessor bodies by substring, not by parsing Lean declarations. The displayed definitions match its decoding; the substring test alone would not authenticate a modified source file."],
+   "hard_failures": [],
+   "gate": "gate4_blind_referee",
+   "detail":
+   "[gpt-6.2-astra] The theorem states the 632-vertex witness exactly: only values of c on 4-subsets matter, and both constant colors are excluded on every 6-set. Solution does not import Challenge. Check0–Check7 supply 106 rfl proofs (14+14+6×13), and CheckAll covers repList. The tree induction covers every in-range leaf; the ordered-pair lemma puts y before z in the candidate list, so checkPairs cannot skip a monochromatic pair. Adjacent-swap invariance makes the coloring independent of enumeration. The six base-triple permutations reach a checked representative, injectivity permits ordering the remaining two coordinates, and the three base ratios plus twelve identities account for all fifteen edges. The Python checker decodes the supplied chunks, validates nonzero inverses, regenerates the orbits and tests candidate pairs without a solver or bare asserts. The transcript records every requested local rebuild, the standard-axiom lint result, kernel checks and the optimized Python pass."},
+  "gate3_lean_build_lint":
+  {"status": "PASS",
+   "soft_warnings": [],
+   "hard_failures": [],
+   "gate": "gate3_lean_build_lint",
+   "detail": "axioms=['Classical.choice', 'Quot.sound', 'propext']"},
+  "gate2_independent":
+  {"status": "PASS",
+   "soft_warnings": [],
+   "hard_failures": [],
+   "gate": "gate2_independent",
+   "detail": "verify_independent.py exited 0"},
+  "gate1_sha_lock":
+  {"status": "PASS",
+   "soft_warnings": [],
+   "hard_failures": [],
+   "gate": "gate1_sha_lock",
+   "detail":
+   "SHA-256 verified: 6680232a913ce3756aec02e5d9d5536f3f1db24cc421fd36deac900bc65864fd"}},
+ "challenge_sha256":
+ "6680232a913ce3756aec02e5d9d5536f3f1db24cc421fd36deac900bc65864fd"}

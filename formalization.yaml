@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lower bound R(6, 6; 4) >= 633 via a PGL(2, 631)-invariant coloring"
+  description: >-
+    Machine-checked Lean 4 (v4.34.1 + Mathlib) proof of R(6, 6; 4) >= 633 via an
+    explicit PGL(2, 631)-invariant 2-coloring of the 4-element subsets of the
+    projective line P^1(F_631) = F_631 U {infty} (632 vertices, represented as
+    Fin 632). The coloring partitions the 106 S_3-orbits of cross-ratios in
+    F_631 \ {0, 1} into 54 classes of color 0 and 52 classes of color 1
+    (3,349,852,800 and 3,234,701,610 4-subsets, respectively). All finite
+    orbit-representative checks are proved by kernel reflexivity (rfl) across
+    Check0..Check7 and CheckAll, with no native_decide, no sorry, and only the
+    standard axioms propext, Classical.choice, and Quot.sound. This improves the
+    prior record R(6, 6; 4) >= 601 of Lysenstoen (arXiv:2611.25143) and, via
+    Theorem A of Lysenstoen (arXiv:2612.00040), yields the immediate corollary
+    R(8, 8; 5) > 2^632.
+  authors:
+    - "whetstone-math"
+  responsible_maintainers:
+    - "whetstone-math"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05D10"
+    - "05C55"
+    - "05C65"
+    - "68V20"
+
+sources:
+  - title: "A lower bound R(6, 6; 4) >= 633 from a PGL(2, 631)-invariant coloring"
+    authors:
+      - "whetstone-math"
+    type: "original-proof"
+    location: "paper/ramsey_6_6_4_ge_633.tex"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Repository-bundled companion note presenting the PGL(2, 631) coloring,
+      the table of 106 cross-ratio classes, the verification summary, and the
+      immediate stepping-up corollary R(8, 8; 5) > 2^632.
+  - title: "New lower bounds for six small hypergraph Ramsey numbers"
+    authors:
+      - "Christian Lysenstoen"
+    id: "arXiv:2611.25143"
+    type: "article"
+    location: "Theorem 2, Section 3 (R(6, 6; 4) >= 601)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Prior record R(6, 6; 4) >= 601 on P^1(F_599) and reference C++ verifier
+      verify_projective.cpp.
+  - title: "Improving the stepping-up lemma for hypergraph Ramsey numbers, with proofs verified in Lean"
+    authors:
+      - "Christian Lysenstoen"
+    id: "arXiv:2612.00040"
+    type: "article"
+    location: "Theorem A"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Supplies the transfer R(s+2, t+2; 5) > 2^(R(s, t; 4) - 1) for s, t >= 4,
+      giving the informal corollary R(8, 8; 5) > 2^632 (not re-formalized in
+      this repository).
+
+status:
+  scope: >-
+    Complete formal proof of the existence of a 2-coloring of the 4-subsets of
+    Fin 632 avoiding monochromatic 6-subsets (Challenge.lean / Solution.lean).
+    The stepping-up corollary R(8, 8; 5) > 2^632 is stated only in the companion
+    note by citation of arXiv:2612.00040 Theorem A.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Ramsey664.ramsey_6_6_4_ge_633"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "whetstone-math verification pipeline (AI-assisted search and Lean 4 formalization)"
+      tool_setup: >-
+        C++ local search over PGL(2, q)-invariant colorings on Linux
+        found the q = 631 table; Lean 4 formalization, kernel-rfl splitting
+        (Check0..Check7), and independent Python verification script were
+        prepared with AI assistance under human direction and review.
+      hardware: "multi-core Linux workstation (CPU-only)"
+  notes: >-
+    Search, Lean 4 proof authoring, and independent Python checker were prepared
+    with AI assistance under human direction and review. Independent automated
+    audit was run with a separate model family (gpt-6.2-astra);
+    mechanical verification uses Lean 4 kernel, leanchecker, lean4export +
+    nanoda_bin, verify_independent.py, and Lysenstoen's verify_projective.cpp.
+
+fidelity:
+  divergences: >-
+    The formal theorem proves the existence of a function
+    c : Finset (Fin 632) -> Bool avoiding monochromatic 6-subsets on 4-subsets;
+    only values on 4-element subsets appear in the statement. The stepping-up
+    corollary R(8, 8; 5) > 2^632 relies on Theorem A of arXiv:2612.00040 and is
+    not formalized here.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "gpt-6.2-astra (blind cross-family referee audit)"
+  notes: >-
+    Passed local 5-gate verification (VERIFICATION_BUNDLE.json): SHA-256 locked
+    Challenge.lean, independent Python (-O) replay, warning-free Lean 4.34.1
+    build + axiom lint, blind cross-family referee audit, leanchecker, and
+    lean4export + nanoda_bin (6,117 declarations, zero typechecker errors; one
+    Nanoda pretty-printer message "Unable to print axioms"). Also independently
+    checked by Lysenstoen's verify_projective.cpp over all 41,278,754
+    PGL-normalized 6-subsets (0 monochromatic 6-subsets, 1.99 s). Note: Palomar
+    Registry intake currently requires Lean >= v4.35.0-rc2 and Lean module
+    headers, so this v4.34.1 bundle requires a toolchain/module port prior to
+    Palomar submission.
+
+alignment:
+  namespace: "Ramsey664"
+  statements:
+    - source: "Theorem 1 (R(6, 6; 4) >= 633)"
+      lean: "Ramsey664.ramsey_6_6_4_ge_633"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        States existence of a 2-coloring of 4-subsets of Fin 632 with no
+        monochromatic 6-subset in either color.

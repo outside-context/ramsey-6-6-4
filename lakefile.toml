@@ -1,0 +1,44 @@
+name = "ramseySat"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.1"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "RamseyData"
+
+[[lean_lib]]
+name = "Check0"
+
+[[lean_lib]]
+name = "Check1"
+
+[[lean_lib]]
+name = "Check2"
+
+[[lean_lib]]
+name = "Check3"
+
+[[lean_lib]]
+name = "Check4"
+
+[[lean_lib]]
+name = "Check5"
+
+[[lean_lib]]
+name = "Check6"
+
+[[lean_lib]]
+name = "Check7"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "CheckAll"

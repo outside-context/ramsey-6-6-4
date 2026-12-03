@@ -1,0 +1,181 @@
+\pdfoutput=1
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+
+\emergencystretch=1.5em
+\clubpenalty=10000
+\widowpenalty=10000
+\DeclareUrlCommand\code{\urlstyle{tt}}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_}
+\makeatother
+
+\hypersetup{
+  pdftitle={A lower bound R(6,6;4) >= 633 from a PGL(2,631)-invariant colouring},
+  pdfauthor={whetstone-math},
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\crx}{\mathrm{cr}}
+
+\title{\bfseries A lower bound $R(6,6;4)\ge 633$ from a\\ $\PGL(2,631)$-invariant colouring}
+
+\author{\texttt{whetstone-math}\thanks{Verifiable research alias; public cryptographic identity commitment SHA-256 \texttt{ee2c1eec...2070981} recorded in \texttt{IDENTITY\_COMMITMENT.txt}.}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We exhibit an explicit $\PGL(2,631)$-invariant $2$-colouring of the $4$-element subsets of the projective line $\PP^1(\F_{631})$ ($632$ points) with no monochromatic $6$-element subset, establishing $R(6,6;4)\ge 633$. This improves the previous lower bound $R(6,6;4)\ge 601$ of Lysenst{\o}en (arXiv:2611.25143) and, via Theorem~A of Lysenst{\o}en (arXiv:2612.00040), yields the immediate $5$-uniform corollary $R(8,8;5)>2^{632}$. The theorem $R(6,6;4)\ge 633$ is formally proved in Lean~4 with Mathlib (standard axioms only, zero \texttt{sorry}, zero \texttt{native\_decide}) and independently verified by \texttt{leanchecker}, \texttt{nanoda\_bin}, a standalone Python checker, and Lysenst{\o}en's C++ verifier \texttt{verify\_projective.cpp}.
+\end{abstract}
+
+\noindent\textbf{Keywords:} hypergraph Ramsey numbers; projective line; cross-ratio; formal verification; Lean~4.\\
+\textbf{MSC 2020:} 05D10; 05C55; 05C65; 68V20.
+
+\section{Result and Corollary}
+
+For integers $k,l>t\ge 2$, the hypergraph Ramsey number $R(k,l;t)$ is the least integer $n$ such that every $2$-colouring of the $t$-subsets of an $n$-set contains either a $k$-subset all of whose $t$-subsets have colour~$0$, or an $l$-subset all of whose $t$-subsets have colour~$1$.
+
+For $R(6,6;4)$, Radziszowski's dynamic survey~\cite[Section~7.1]{survey} lists the lower bound $R(6,6;4)\ge 133$, obtained via recurrences of Song, Ye and Liu~\cite{sonyl}; \"Ozdemir~\cite{ozdemir} deduced $R(6,6;4)\ge 317$ from a $\mathrm{PSL}(2,q)$-invariant colouring for $R(5,6;4)\ge 159$; and Lysenst{\o}en~\cite{lys25143} constructed an explicit $\PGL(2,599)$-invariant colouring on $600$ points proving $R(6,6;4)\ge 601$. Here we push the projective-line construction to $q=631$.
+
+\begin{theorem}\label{thm:main}
+$R(6,6;4)\ge 633$.
+\end{theorem}
+
+Theorem~A of Lysenst{\o}en~\cite{lys00040} shows that $R(s+2,t+2;5)>2^{R(s,t;4)-1}$ for all $s,t\ge 4$. Setting $s=t=6$ in Theorem~\ref{thm:main} immediately yields the following bound, improving $R(8,8;5)>2^{600}$.
+
+\begin{corollary}\label{cor:five}
+$R(8,8;5) > 2^{632}$.
+\end{corollary}
+
+\section{The \texorpdfstring{$\PGL(2,631)$}{PGL(2,631)}-Invariant Colouring}
+
+Let $q=631$ (a prime with $q\equiv 1\pmod 6$) and let $L_{631}=\PP^1(\F_{631})=\F_{631}\cup\{\infty\}$ be the projective line of $n=632$ points. In homogeneous coordinates, finite $a\in\F_{631}$ is represented by $(a,1)$ and $\infty$ by $(1,0)$, with $\det(u,v)=u_1v_2-u_2v_1\in\F_{631}$. For any ordered $4$-tuple $(p_0,p_1,p_2,p_3)$ of distinct points of $L_{631}$, its cross-ratio is
+\[
+\crx(p_0,p_1;p_2,p_3)
+\;=\;
+\frac{\det(p_0,p_2)\det(p_1,p_3)}{\det(p_0,p_3)\det(p_1,p_2)}
+\;\in\; \F_{631}\setminus\{0,1\}.
+\]
+The group $\PGL(2,631)$ acts sharply $3$-transitively on $L_{631}$ and preserves cross-ratios. Permuting the four points sends $x=\crx(p_0,p_1;p_2,p_3)$ through the $S_3$-orbit
+\[
+\mathcal{O}(x) \;=\; \Bigl\{\, x,\;\; \frac{1}{x},\;\; 1-x,\;\; \frac{1}{1-x},\;\; \frac{x}{x-1},\;\; \frac{x-1}{x} \,\Bigr\} \;\subseteq\; \F_{631}\setminus\{0,1\}.
+\]
+Hence any function $\tau\colon \F_{631}\setminus\{0,1\}\to\{0,1\}$ that is constant on every $S_3$-orbit defines a well-defined, $\PGL(2,631)$-invariant $2$-colouring of the unordered $4$-subsets of $L_{631}$.
+
+Since $631\equiv 1\pmod 6$, the $629$ elements of $\F_{631}\setminus\{0,1\}$ partition into $106$ orbits:
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item $104$ generic orbits of size~$6$;
+\item one harmonic orbit $\{2,316,630\}$ of size~$3$ (fixed by $x\mapsto 1/x$ at $x=630\equiv -1$);
+\item one equianharmonic orbit $\{44,588\}$ of size~$2$ (roots of $x^2-x+1\equiv 0\pmod{631}$).
+\end{itemize}
+
+Table~\ref{tab:classes} specifies our colouring $\tau$ by listing the minimal integer representative in $\{2,\dots,630\}$ of each of the $106$ orbits. Colour~$0$ receives $54$ orbits ($53$ of size~$6$ and the size-$2$ orbit $\{44,588\}$, totalling $320$ elements of $\F_{631}\setminus\{0,1\}$ and $3{,}349{,}852{,}800$ of the $\binom{632}{4}=6{,}584{,}554{,}410$ four-subsets), and colour~$1$ receives $52$ orbits ($51$ of size~$6$ and the size-$3$ orbit $\{2,316,630\}$, totalling $309$ elements and $3{,}234{,}701{,}610$ four-subsets).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lp{0.82\textwidth}@{}}
+\toprule
+Colour & Minimal orbit representatives in $\{2,\dots,630\}$ (superscript denotes orbit size $<6$) \\
+\midrule
+$0$ ($54$ classes) &
+$3$, $7$, $9$, $12$, $17$, $18$, $20$, $21$, $22$, $23$, $28$, $29$, $32$, $33$, $34$, $37$, $39$, $41$, $44^{(2)}$, $47$, $48$, $51$, $52$, $54$, $55$, $59$, $61$, $62$, $66$, $68$, $72$, $74$, $82$, $108$, $115$, $117$, $128$, $129$, $130$, $133$, $134$, $140$, $141$, $145$, $147$, $161$, $165$, $171$, $186$, $189$, $195$, $201$, $202$, $212$ \\[6pt]
+$1$ ($52$ classes) &
+$2^{(3)}$, $4$, $5$, $6$, $8$, $10$, $11$, $13$, $14$, $15$, $16$, $19$, $24$, $25$, $26$, $27$, $38$, $40$, $49$, $50$, $53$, $56$, $57$, $58$, $60$, $65$, $67$, $73$, $75$, $76$, $77$, $78$, $85$, $107$, $109$, $116$, $118$, $119$, $120$, $131$, $132$, $135$, $144$, $146$, $157$, $175$, $181$, $190$, $198$, $203$, $213$, $217$ \\
+\bottomrule
+\end{tabular}
+\caption{Orbit-representative specification of the $\PGL(2,631)$-invariant colouring proving $R(6,6;4)\ge 633$. The full $631$-character string is distributed as \texttt{table\_631.txt}.}
+\label{tab:classes}
+\end{table}
+
+\paragraph{Reduction to $106$ orbit checks.}
+By sharp $3$-transitivity of $\PGL(2,631)$, every $6$-subset $S\subset L_{631}$ is equivalent to a normalised $6$-subset $\{\infty,0,1,x,y,z\}$ with distinct $x,y,z\in\F_{631}\setminus\{0,1\}$. Permuting $\{\infty,0,1\}$ lets us assume that $x$ is the minimal representative of its $S_3$-orbit $\mathcal{O}(x)$ (one of the $106$ entries in Table~\ref{tab:classes}), and swapping $y$ and $z$ lets us assume $y<z$. If $\{\infty,0,1,x,y,z\}$ is monochromatic of colour $c=\tau(x)$, then in particular every $4$-subset inside $\{\infty,0,1,x,y\}$ has colour~$c$; this restricts $y$ (and likewise $z$) to the candidate set
+\[
+C(x) \;=\; \Bigl\{\, y\in\F_{631}\setminus\{0,1,x\} \;:\;
+\tau(y)=\tau\Bigl(\frac{x}{y}\Bigr)=\tau\Bigl(\frac{x(y-1)}{(x-1)y}\Bigr)=\tau\Bigl(\frac{x-1}{y-1}\Bigr)=c \,\Bigr\}.
+\]
+For each pair $y<z$ in $C(x)$, the six remaining $4$-subsets of $\{\infty,0,1,x,y,z\}$ (those containing both $y$ and $z$, paired with $\{\infty,0\}$, $\{0,1\}$, $\{\infty,1\}$, $\{\infty,x\}$, $\{0,x\}$, and $\{1,x\}$) have cross-ratios
+\[
+\frac{y}{z},\quad
+\frac{y(z-1)}{(y-1)z},\quad
+\frac{y-1}{z-1},\quad
+\frac{y-x}{z-x},\quad
+\frac{(y-x)z}{(z-x)y},\quad
+\frac{(y-x)(z-1)}{(z-x)(y-1)}.
+\]
+Across all $106$ representatives $x$, the sets $C(x)$ contain $3{,}282$ candidates in total and $52{,}689$ ordered pairs $(y,z)$ with $y<z$; for every such pair, at least one of the six cross-ratios above has colour $1-c$. Thus no $6$-subset of $L_{631}$ is monochromatic.
+
+\section{Formal Proof and Independent Verification}
+
+Theorem~\ref{thm:main} is formalized and checked by four independent mechanisms in the companion repository:
+
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item \textbf{Lean~4 formal proof.} The frozen statement \code{Ramsey664.ramsey_6_6_4_ge_633} in \code{Challenge.lean} (SHA-256 \code{6680232a...65864fd}) asserts directly on \code{Fin 632} that there exists $c\colon \mathrm{Finset}\,(\mathrm{Fin}\,632)\to\mathrm{Bool}$ with no monochromatic $6$-subset in either colour. \code{Solution.lean} proves this in Lean~4 (\code{v4.34.1} + Mathlib~\cite{mathlib}) with zero \code{sorry}, zero \code{native_decide}, and only the standard axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}). All finite checks—modular-inverse validation, $S_3$-invariance of the bit-packed table in \code{RamseyData.lean}, orbit coverage, and candidate-pair elimination across all $106$ representatives—are discharged by kernel reflexivity (\code{rfl}) split across \code{Check0.lean}--\code{Check7.lean} and \code{CheckAll.lean}. The compiled environment passes \code{lake env lean -DwarningAsError=true Solution.lean}, \code{lake env leanchecker Solution}, and an external kernel replay via \code{lean4export} and \code{nanoda_bin} ($6{,}117$ declarations, $0$ typechecker errors, unpermitted-axiom hard error enabled).
+
+\item \textbf{Independent Python verifier.} \code{verify_independent.py} (run under \code{python3 -O}, without bare \code{assert}) parses the bit-packed lookup trees directly from \code{RamseyData.lean}, validates all $630$ modular inverses and $S_3$-invariance, exhaustively checks all $106$ representatives ($3{,}282$ candidates, $52{,}689$ pairs, covering all $\binom{629}{3}=41{,}278{,}754$ $\PGL$-normalised $6$-subsets and hence all $\binom{632}{6}=86{,}423{,}593{,}542{,}132$ $6$-subsets), and directly evaluates $50{,}000$ random unnormalised $6$-subsets of \code{Fin 632} using raw homogeneous determinants, finding $0$ monochromatic $6$-subsets.
+
+\item \textbf{Reference C++ verifier.} Running Lysenst{\o}en's unmodified \code{verify_projective.cpp}~\cite{lys25143} on \code{631} and \code{table_631.txt} with sizes $(6,6)$ visited all $41{,}278{,}754$ $\PGL$-normalised $6$-subsets in $1.99\,\mathrm{s}$ and reported zero monochromatic $6$-subsets in both colours (\code{forbidden_color0: 0}, \code{forbidden_color1: 0}, \code{pass: true}).
+
+\item \textbf{Cross-family audit.} An independent automated audit (\code{gpt-6.2-astra}) inspected the frozen statement, Lean proof modules, Python checker, and replay transcript (\code{REFEREE_AUDIT.md}, verdict \code{PASS}).
+\end{enumerate}
+
+\section{Search Method and Provenance}
+
+The colouring in Table~\ref{tab:classes} was found by simulated annealing over the $106$ $S_3$-orbit colour bits for $q=631$ on a multi-core Linux workstation (CPU-only), scoring candidate colourings by the count of monochromatic $6$-subsets across orbit representatives.
+
+The search code, Lean~4 formalization, independent Python checker, and this note were prepared with AI assistance under human direction and review. Every mathematical claim in Theorem~\ref{thm:main} is mechanically verified by Lean~4's kernel, \texttt{leanchecker}, \texttt{nanoda\_bin}, \texttt{verify\_independent.py}, and \texttt{verify\_projective.cpp}; Corollary~\ref{cor:five} follows directly from Theorem~\ref{thm:main} and Theorem~A of~\cite{lys00040}.
+
+\begin{thebibliography}{9}
+\small
+
+\bibitem{survey}
+S.~P. Radziszowski,
+\emph{Small Ramsey numbers},
+Electron.\ J.\ Combin., Dynamic Survey DS1, revision \#18 (24 April 2026),
+\url{https://doi.org/10.37236/21}.
+
+\bibitem{sonyl}
+E.~Song, W.~Ye, and Y.~Liu,
+\emph{New lower bounds for Ramsey number $R(p,q;4)$},
+Discrete Math.\ \textbf{145} (1995), 343--346.
+
+\bibitem{ozdemir}
+K.~\"Ozdemir,
+\emph{Lower bounds for the hypergraph Ramsey numbers $R(5,5;4)$ and $R(5,6;4)$ from $\mathrm{PSL}(2,q)$-invariant colourings},
+data deposit, Zenodo, 27 October 2026,
+\url{https://doi.org/10.5281/zenodo.23689461}.
+
+\bibitem{lys25143}
+C.~Lysenst{\o}en,
+\emph{New lower bounds for six small hypergraph Ramsey numbers},
+preprint, November 2026, arXiv:2611.25143.
+
+\bibitem{lys00040}
+C.~Lysenst{\o}en,
+\emph{Improving the stepping-up lemma for hypergraph Ramsey numbers, with proofs verified in Lean},
+preprint, November 2026, arXiv:2612.00040.
+
+\bibitem{mathlib}
+The mathlib Community,
+\emph{The Lean mathematical library},
+Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), 367--381.
+
+\end{thebibliography}
+
+\end{document}
